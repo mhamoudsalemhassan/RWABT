@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d6efd">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوابة الخدمات الليبية</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma,Arial;
+  background:#f1f3f6;
+  color:#333;
+}
+
+/* الشريط العلوي */
+/* الشريط العلوي – نفس نقش الكروت */
+.top-bar{
+  background:#ffffff;
+  color:#0d6efd;
+
+  padding:14px 18px;
+  margin:14px 16px;
+
+  text-align:center;
+  font-size:13px;
+  font-weight:bold;
+
+  border-radius:40px;
+
+  box-shadow:
+    0 6px 15px rgba(13,110,253,.45);
+
+  border-top:4px solid #0d6efd;
+}
+
+
+
+/* الهيدر */
+/* الهيدر – نفس ستايل الشريط العلوي لكن أزرق */
+header{
+  background:#0d6efd;          /* أزرق ثابت */
+  color:#fff;
+
+  padding:5px 18px;
+  margin:10px 16px;
+
+  text-align:center;
+
+  border-radius:50px;          /* كبسولة */
+  box-shadow:0 15px 30px rgba(0,0,0,.35);
+
+  border-top:10px solid #ffffff;
+}
+
+
+
+/* السلايدر */
+ 
+/* سلايدر الزوم (نمو وتقلص) */
+.zoom-slider{
+  max-width:350px;
+  margin:10px auto;
+  height:150px;
+  overflow:hidden;
+  border-radius:18px;
+}
+
+.zoom-slider .slides{
+  position:relative;
+  height:100%;
+}
+
+.zoom-slider img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+
+  opacity:0;
+  transform:scale(1.15);
+  transition:
+    opacity 1s ease-in-out,
+    transform 6s ease-in-out;
+}
+
+.zoom-slider img.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+
+
+
+
+
+
+
+/* الخدمات المميزة */
+.featured{
+  max-width:1100px;
+  margin:0 auto 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:0 15px;
+}
+.feature{
+  position:relative;
+  height:170px;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,.15);
+  border-top:4px solid #0d6efd;
+}
+.feature img{width:100%;height:100%;object-fit:cover;}
+.feature::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.2));
+}
+.feature h3{
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  margin:0;
+  color:#fff;
+  font-size:15px;
+  z-index:2;
+}
+
+/* الإحصائيات */
+.stats{
+  max-width:800px;
+  margin:0 auto 20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+  gap:10px;
+  padding:0 10px;
+}
+.stat{
+  background:#fff;
+  border-radius:20px;
+  padding:3px;
+  text-align:center;
+  box-shadow:0 5px 10px rgba(0,0,0,.12);
+  border-top:4px solid #0d6efd;
+}
+.stat h4{margin:0;font-size:24px;color:#0d6efd;}
+.stat p{margin-top:6px;font-size:14px;}
+
+/* المحتوى */
+.container{max-width:1100px;margin:auto;padding:15px;}
+.section{margin-bottom:45px;}
+.section h2{
+  color:#0d6efd;
+  margin-bottom:15px;
+  font-size:20px;
+}
+.section h2::after{
+  content:"";
+  display:block;
+  width:60px;
+  height:3px;
+  background:linear-gradient(to left, red, black, green);
+  margin-top:5px;
+}
+
+/* الكروت */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+.card{
+  position:relative;
+  height:180px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,.15);
+  border-top:4px solid #0d6efd;
+}
+.card img{width:100%;height:100%;object-fit:cover;}
+.card .overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.1));
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:12px;
+}
+.card h3{color:#fff;font-size:15px;margin:0 0 8px;}
+.card a{
+  background:#0d6efd;
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  padding:6px 14px;
+  border-radius:6px;
+  width:fit-content;
+}
+
+/* الفوتر */
+footer{
+  background:#e9ecef;
+  text-align:center;
+  padding:12px;
+  font-size:13px;
+}
+
+
+  
+}
+@media (max-width:600px){
+  .zoom-slider{
+    height:70px;
+  }
+}
+/* نص فوق السلايدر */
+.slider-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  z-index:5;
+
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+  letter-spacing:1px;
+
+  background:rgba(0,0,0,0.45);
+  padding:10px 24px;
+  border-radius:30px;
+  backdrop-filter:blur(3px);
+  text-shadow:0 2px 6px rgba(0,0,0,.6);
+}
+@media (max-width:500px){
+  .slider-text{
+    font-size:20px;
+    padding:8px 18px;
+  }
+}
+
+
+/* زر التثبيت */
+.install-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:9999;
+
+  background:#0d6efd;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  padding:12px 20px;
+  font-size:15px;
+  cursor:pointer;
+
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  display:none;
+}
+
+/* للجوال */
+@media (max-width:600px){
+  .install-btn{
+    bottom:15px;
+    right:15px;
+    font-size:14px;
+    padding:10px 18px;
+  }
+}
+
+.whatsapp{
+  position:fixed;
+  bottom:80px;      /* فوق زر التثبيت */
+  right:20px;
+
+  background:#25D366;
+  color:#fff;
+
+  padding:14px 20px;
+  border-radius:30px;
+
+  font-size:15px;
+  font-weight:bold;
+  text-decoration:none;
+
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+  z-index:9999;
+}
+
+
+
+.side-scroll {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 180px;
+  background: rgba(13,110,253,0.08);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+/* يظهر */
+.side-scroll.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-scroll .arrow {
+  font-size: 14px;
+  color: #0d6efd;
+  cursor: pointer;
+  user-select: none;
+}
+
+.side-scroll .track {
+  width: 6px;
+  height: 100px;
+  background: rgba(13,110,253,0.25);
+  border-radius: 5px;
+  position: relative;
+}
+
+.side-scroll .thumb {
+  width: 100%;
+  height: 25px;
+  background: #0d6efd;
+  border-radius: 5px;
+  position: absolute;
+  top: 0;
+}
+body {
+  font-family: 'Cairo', sans-serif;
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div class="top-bar">روابط تهمك| تصميم  وبرمجة : م.محمود بن حسن</div>
+
+<header>
+  <div class="header-bar">
+    <h1>بوابة الخدمات الليبية</h1>
+    <p>بوابة موحدة لكل الخدمات الحكومية  والمعيشية</p>
+  </div>
+
+  <div class="search-box"></div>
+</header>
+
+<div class="slider zoom-slider">
+  <div class="slides">
+  <!-- النص فوق الصور -->
+    <div class="slider-text">
+      مدينــــــة زليتن
+    </div>
+    <img src="images/043.jpg" class="active">
+    <img src="images/040.jpg">
+    <img src="images/041.jpg">
+    <img src="images/042.jpg">
+    <img src="images/08.jpg">
+    <img src="images/0.44.jpg">
+    <img src="images/09.jpeg">
+  </div>
+</div>
+
+
+</div>
+
+<div class="stats">
+  <div class="stat"><h4>20+</h4><p>عدد الخدمات</p></div>
+  <div class="stat"><h4>4</h4><p>عدد القطاعات</p></div>
+  <div class="stat"><h4>24/7</h4><p>متاح دائمًا</p></div>
+<div class="stat">
+  <h4 id="visitCount">0</h4>
+  <p>عدد الزيارات</p>
+</div>
+</div>
+
+
+
+<div class="container">
+
+<div class="section">
+<h2>🏛️ الخدمات الحكومية</h2>
+<div class="cards">
+  <div class="card"><img src="images/01.jpg"><div class="overlay"><h3>منظومة الحج</h3><a href="https://hajjaj.hajj.gov.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEehXjsV8Rhgaa4A1d3ENV_tAmx1K4H2XE-9yIuvww8p8BkjcojN44HhsyHc6U_aem_7Vl25IKzSQGiDuEcCylrag">دخول</a></div></div>
+  <div class="card"><img src="images/04.jpg"><div class="overlay"><h3>الباحثين عن عمل</h3><a href="https://dic.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEe-CQje0b_hlnLSlHhFTXqwhRFNozOdpZ9fwq-p8PaoqZl_O-FDAkCueBNI-A_aem_80M9VZnLC7E1znn1WlEjeg">دخول</a></div></div>
+</div>
+</div>
+
+<div class="section">
+<h2>👨‍👩‍👧 الأسرة والمنح</h2>
+<div class="cards">
+  <div class="card"><img src="images/03.jpg"><div class="overlay"><h3>تسجيل المواليد الجدد</h3><a href="https://wcsg.gate.mosa.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeaivAqkYEczA2RQZ7F-MZOmo_R7o3PGlY1uE-3RkP97VwKtZsDdT4-Cl_NYA_aem_GkoSJgrPPoQcZo4s1Ot7uQ">دخول</a></div></div>
+<div class="card"><img src="images/055.png"><div class="overlay"><h3>الاستعلام عن منحة المواليد الجدد</h3><a href="https://mch.gate.mosa.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEe6fZUgCIBsX5W4jF5Rc3gz1blYuQo7oVl4wv8FPFHryisGutK8KIEqN45pAs_aem_5EeTFYQpiPzM8fjP0Bemzw">دخول</a></div></div>
+ 
+ <div class="card"><img src="images/05.jpeg"><div class="overlay"><h3> التسجيل في بطاقة إيفاء للزوجة والبنات فوق 18</h3><a href="https://register.gate.mosa.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeupK-rKb8ZkKtj7faUw1AhJYQsGxHz92iPC0O0XhsmVYokV4-aURyTQIclxQ_aem_PChfN4FvOLac0KHrhgWJcQ">دخول</a></div></div>
+<div class="card"><img src="images/efa-shooan-810x540.jpg"><div class="overlay"><h3>الاستعلام عن منحة إيفاء</h3><a href="https://mwd.gate.mosa.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEe4UkascAGDT8DuuxsCwXGTncJFQJUBp9NOBEDiobWu00IKknGK1tfMkWvinM_aem_oxJOMIYaq1t3uGYoYewywg">دخول</a></div></div>
+</div>
+</div>
+
+<div class="section">
+<h2>💳 الخدمات المالية والمعيشية</h2>
+<div class="cards">
+  <div class="card"><img src="images/02.png"><div class="overlay"><h3>حجز العملة الأجنبية</h3><a href="https://fcms.cbl.gov.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEepmFBFvNBkyRernIcl2chCojUdyH4oi7PnitRLriZAx4a1Y50F4J8QP2TqO8_aem_uHEERcJOIehNYEubpn7wZw">دخول</a></div></div>
+  <div class="card"><img src="images/06.jpg"><div class="overlay"><h3>حجز اسطوانات الغاز</h3><a href="https://bmc.brega.ly/?fbclid=IwY2xjawMIK4JleHRuA2FlbQIxMQABHv1RMJ3voFBBPK6nAyJvZP-gWgiN3vEeqVVuB2-TmrlY0EALja-iFjfxbJzJ_aem_6BjVbcKMgvDG9GeRk5Bd-w">دخول</a></div></div>
+</div>
+</div>
+<div class="section">
+<h2> الجنائية والصحة</h2>
+<div class="cards">
+  <div class="card"><img src="images/022.jpg"><div class="overlay"><h3>استخراج الحالة الجنائية</h3><a href="https://es.moi.gov.ly/criminal-case-status?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeWFwsklXlhWcYpTLlw3AMHiZpfu6g_QPgUrLfAzkuOw88lQg4KF0zbHQJz54_aem_ee2ALLX0FEVWFQPtk8XEcQ">دخول</a></div></div>
+  <div class="card"><img src="images/051.png"><div class="overlay"><h3>التسجيل في منظومة التأمين الصحي</h3><a href="https://his.phif.gov.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEehzNmBqJSaJMlJ1FMj-boQz7l00NCGmbBYqgPW3H-gE4R8cVyMEzXVN4AgQ4_aem_JHkGhezqjtonNYXdHwO6DQ">دخول</a></div></div>
+<div class="card"><img src="images/1000109594.jpg"><div class="overlay"><h3>الحصول على متبرع دم</h3><a href="https://www.b-blood.org/cgi-sys/suspendedpage.cgi?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeuTJvNEYPXq6VRQH6QwqS-NL4SBXztTRgyfRC75xyJNW9YGs6WjVlbFE8ZP0_aem_5XakijYivRCMrH77avRDhA">دخول</a></div></div>
+</div>
+</div>
+<div class="section">
+<h2> التعليــــــم</h2>
+<div class="cards">
+ <div class="card"><img src="images/050.png"><div class="overlay"><h3>منظومة الجامعات والداسات العليا</h3><a href="https://mohe.edu.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeXjCzDW3a45kTa5CDrXUtsz8latVT-9TrgkykBMcMF45orNW0cxjX7omELyU_aem_Ck12r-nnbBuZXl3du8OqiA">دخول</a></div></div>
+  <div class="card"><img src="images/023.png"><div class="overlay"><h3>الشهادة الإعدادية</h3><a href="https://finalresults.nec.gov.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeBe6yjMsm7BvNLaWb5D0cbj6qpZdgrEZa2cyVFfoG4mE2_poAz2ECe1UYVxI_aem_bYN8NuMl01ONEB5DK8bJRQ">دخول</a></div></div>
+<div class="card"><img src="images/024.jpg"><div class="overlay"><h3>االشهادة الثانوية</h3><a href="https://finalresults.nec.gov.ly/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEeBe6yjMsm7BvNLaWb5D0cbj6qpZdgrEZa2cyVFfoG4mE2_poAz2ECe1UYVxI_aem_bYN8NuMl01ONEB5DK8bJRQ">دخول</a></div></div>
+</div>
+</div>
+
+
+
+<div class="section">
+<h2> مصانع الإسمنت</h2>
+<div class="cards">
+  <div class="card"><img src="images/036.jpg"><div class="overlay"><h3>شركة الاتحاد</h3><a href="https://aucc.ly/Customers/">دخول</a></div></div>
+<div class="card"><img src="images/035.png"><div class="overlay"><h3>الشركة الأهلية</h3><a href="https://res.ahliacement.ly/">دخول</a></div></div>
+</div>
+<div class="section">
+<h2> الاتصالات</h2>
+<div class="cards">
+  <div class="card"><img src="images/026.png"><div class="overlay"><h3>شركة ليبيانا</h3><a href="https://libyana.ly/">دخول</a></div></div>
+<div class="card"><img src="images/025.jpg"><div class="overlay"><h3>شركة المدار</h3><a href="https://www.almadar.ly/ar/Pages/Home.aspx">دخول</a></div></div>
+</div>
+</div>
+<div class="section">
+<h2> المصــــــــارف</h2>
+<div class="cards">
+  <div class="card"><img src="images/0333.png"><div class="overlay"><h3>مصرف ليبيا المركزي</h3><a href="https://cbl.gov.ly/">دخول</a></div></div>
+<div class="card"><img src="images/027.png"><div class="overlay"><h3>مصرف الجمهورية</h3><a href="https://www.jbank.ly/ar/">دخول</a></div></div>
+<div class="card"><img src="images/029.png"><div class="overlay"><h3>مصرف التجاري الوطني</h3><a href="https://www.ncb.ly/ar/">دخول</a></div></div>
+<div class="card"><img src="images/030.png"><div class="overlay"><h3>مصرف الوحدة</h3><a href="https://www.wahdabank.com.ly/">دخول</a></div></div>
+<div class="card"><img src="images/031.png"><div class="overlay"><h3>الصحاري أون لاين</h3><a href="https://sahara.net.ly/">دخول</a></div></div>
+<div class="card"><img src="images/032.png"><div class="overlay"><h3>مصرف التجارة والتنمية</h3><a href="https://www.bcd.ly/ar">دخول</a></div></div>
+<div class="card"><img src="images/034.png"><div class="overlay"><h3>مصرف الأمان</h3><a href="https://www.aman-bank.com/">دخول</a></div></div>
+<div class="card"><img src="images/033.png"><div class="overlay"><h3>مصرف شمال أفريقيا</h3><a href="https://nab.ly/">دخول</a></div></div>
+</div>
+</div>
+</div>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+
+
+<button id="installBtn" class="install-btn">
+  تثبيت التطبيق
+</button>
+
+
+ <script>
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = "block";
+});
+
+installBtn.addEventListener("click", async () => {
+  installBtn.style.display = "none";
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  }
+});
+</script>
+  
+
+
+
+
+</script>
+
+
+
+</script>
+<footer>© 2025 بوابة الخدمات الليبية</footer>
+<script>
+
+
+
+const slides = document.querySelectorAll(".zoom-slider img");
+let current = 0;
+
+setInterval(() => {
+  slides[current].classList.remove("active");
+  current = (current + 1) % slides.length;
+  slides[current].classList.add("active");
+}, 3500);
+</script>
+<button id="installBtn" class="install-btn">
+  تثبيت التطبيق
+</button>
+<script>
+const installBtn = document.getElementById("installBtn");
+
+// الزر يطلع دايمًا (حتى محلي)
+installBtn.style.display = "block";
+
+installBtn.addEventListener("click", () => {
+  alert(
+    "لتثبيت الموقع:\n\n" +
+    "في الجوال: من قائمة المتصفح اختر (إضافة إلى الشاشة الرئيسية)\n\n" +
+    "في الكمبيوتر: اضغط على ⋮ ثم Install app أو Add to desktop"
+  );
+});
+</script>
+<script>
+let visits = localStorage.getItem("visits");
+
+if (!visits) {
+  visits = 0;
+}
+
+visits++;
+localStorage.setItem("visits", visits);
+
+// عداد متحرك
+let counter = document.getElementById("visitCount");
+let start = 0;
+let end = visits;
+
+let speed = 40; // كل ما نقص الرقم تزيد السرعة
+
+let interval = setInterval(() => {
+  start++;
+  counter.textContent = start;
+
+  if (start >= end) {
+    clearInterval(interval);
+  }
+}, speed);
+</script>
+
+<a href="https://wa.me/218924118766" target="_blank" class="whatsapp">
+  🟢 الدعم الفني
+</a>
+<div class="side-scroll" id="sideScroll">
+  <div class="arrow up">▲</div>
+  <div class="track">
+    <div class="thumb"></div>
+  </div>
+  <div class="arrow down">▼</div>
+</div>
+<script>
+const sideScroll = document.getElementById("sideScroll");
+const thumb = document.querySelector(".thumb");
+const track = document.querySelector(".track");
+
+let hideTimer;
+
+function showBar() {
+  sideScroll.classList.add("show");
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    sideScroll.classList.remove("show");
+  }, 1500);
+}
+
+window.addEventListener("scroll", () => {
+  showBar();
+
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const trackHeight = track.clientHeight - thumb.clientHeight;
+
+  const thumbTop = (scrollTop / docHeight) * trackHeight;
+  thumb.style.top = thumbTop + "px";
+});
+
+const step = 140;
+
+document.querySelector(".arrow.up").onclick = () => {
+  window.scrollBy({ top: -step, behavior: "smooth" });
+};
+
+document.querySelector(".arrow.down").onclick = () => {
+  window.scrollBy({ top: step, behavior: "smooth" });
+};
+</script>
+
+</body>
+</html>
+
